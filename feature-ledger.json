@@ -1,0 +1,376 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "Local catalog and discovery",
+    "contract": "An approved, closed manifest with exact version, capabilities and dependencies is checked against the bundled trust lock.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.CATALOG-AND-CONTRACT",
+        "expected": "Local discovery reports exact pinned versions, dependencies, narrowed declarations and HAP-1 registration.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.TAMPER-CHECKS-ARE-REAL",
+        "expected": "Artifact byte changes or catalog changes that no longer match their pin are rejected.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "Dependency resolution",
+    "contract": "A bounded resolver orders exact pins, rejects cycles and refuses unloading any plugin with active dependents.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.DEPENDENCY-LOAD-AND-INVOKE",
+        "expected": "A required plugin starts before its dependent; the scoped .thirsty effect returns a real native result.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.DEPENDENCY-CYCLE-REFUSED-DURING-DISCOVERY",
+        "expected": "Cyclic declarations in a synthetic locked test catalog refuse without plugin execution.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.UNLOAD-RESPECTS-DEPENDENTS-AND-GRANTS",
+        "expected": "A dependent prevents unloading its prerequisite; unapproved unload is refused; approved unload prevents later invocation.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "Version and artifact binding",
+    "contract": "Discovery and invocation accept only exact bundled IDs/versions and validate both digest and active state.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.TAMPER-CHECKS-ARE-REAL",
+        "expected": "Artifact byte changes or catalog changes that no longer match their pin are rejected.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.UNREGISTERED-VERSION-AND-ACTIVE-PIN",
+        "expected": "Unknown exact version and corrupt activated digest are rejected, and an inactive version cannot execute.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "Native lifecycle and runtime authority",
+    "contract": "Thirsty-Lang authorizes each native fixture hook after checking the request-local approvals and declared and granted capability.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.EXPLICIT-APPROVAL-AND-DENIED-CAPABILITY",
+        "expected": "Missing dependency approval, grant, or registered declaration all refuse before plugin invocation.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.DEPENDENCY-LOAD-AND-INVOKE",
+        "expected": "A required plugin starts before its dependent; the scoped .thirsty effect returns a real native result.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.UNLOAD-RESPECTS-DEPENDENTS-AND-GRANTS",
+        "expected": "A dependent prevents unloading its prerequisite; unapproved unload is refused; approved unload prevents later invocation.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "Atomic hot reload",
+    "contract": "A candidate native start is checked before the previous native stop; publication and evidence are bound to one SQLite revision.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.ATOMIC-RELOAD-AND-HOOK-ORDER",
+        "expected": "Exact approved new code replaces the old in one revision; the native response changes and hook order is recorded.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.FAILED-RELOAD-KEEPS-ACTIVE-VERSION",
+        "expected": "A native startup refusal and later denial of the prior unload both leave old results, revision and receipts intact.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PLUGIN.IDEMPOTENCE-AND-RECEIPT-FAILURE",
+        "expected": "Repeated activation does not rerun hooks; a real failing SQLite hook receipt insertion produces no partial mutation.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "OS sandbox and untrusted execution",
+    "contract": "No sandbox claim or arbitrary plugin execution. The native TARL policy is exercised only for trusted packaged fixtures.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "b3b4fe413e4463033426daa6b01cb1c82e07f080",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.OS-SANDBOX",
+        "expected": "An independently verified OS sandbox may permit separately approved untrusted execution; current default must always refuse.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-platform-gate",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-PLUGINSYSTEM-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-plugin-system",
+    "owner": "Thirsty",
+    "title": "Public marketplace",
+    "contract": "The legacy public marketplace capability remains unimplemented and not retired. The verified local catalog is not a marketplace.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "b3b4fe413e4463033426daa6b01cb1c82e07f080",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PLUGIN.MARKETPLACE",
+        "expected": "An approved integration independently verifies marketplace discovery and trust rules without activating arbitrary downloads.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-platform-gate",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

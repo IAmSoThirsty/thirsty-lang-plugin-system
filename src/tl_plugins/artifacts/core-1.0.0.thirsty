@@ -1,0 +1,13 @@
+module fixture_core: governed
+import "thirst::json" as json
+
+glass handle(req) {
+    thirsty (req.event == "load") { return {"ok":true,"value":"core ready"} }
+    thirsty (req.event == "unload") { return {"ok":true,"value":"core stopped"} }
+    thirsty (req.event == "invoke") { return {"ok":true,"value":"core response"} }
+    return {"ok":false,"value":"invalid event"}
+}
+
+drink mut line: String
+sip line
+pour json.stringify(handle(json.parse(line)))

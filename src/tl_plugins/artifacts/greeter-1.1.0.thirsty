@@ -1,0 +1,20 @@
+module fixture_greeter: governed
+import "thirst::json" as json
+import "thirst::collections" as collection
+import "thirst::text" as text
+
+glass handle(req) {
+    thirsty (req.event == "load") { return {"ok":true,"value":"greeter ready"} }
+    thirsty (req.event == "unload") { return {"ok":true,"value":"greeter stopped"} }
+    thirsty (req.event == "invoke" and collection.kind(req.data) == "string") {
+        drink name = text.trim(req.data)
+        thirsty (length(name) > 0 and length(name) <= 40) {
+            return {"ok":true,"value":"Welcome, " + name + "!"}
+        }
+    }
+    return {"ok":false,"value":"invalid input"}
+}
+
+drink mut line: String
+sip line
+pour json.stringify(handle(json.parse(line)))

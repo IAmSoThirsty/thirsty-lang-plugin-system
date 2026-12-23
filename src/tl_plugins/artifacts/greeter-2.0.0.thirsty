@@ -1,0 +1,11 @@
+module fixture_greeter_refusal: governed
+import "thirst::json" as json
+
+drink mut line: String
+sip line
+drink req = json.parse(line)
+thirsty (req.event == "load") {
+    pour json.stringify({"ok":false,"value":"fixture startup refused"})
+} hydrated {
+    pour json.stringify({"ok":false,"value":"not available"})
+}

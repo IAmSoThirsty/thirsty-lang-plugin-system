@@ -1,0 +1,55 @@
+{
+  "plugins": [
+    {
+      "artifact": "core-1.0.0.thirsty",
+      "artifact_sha256": "95643199b185bd0e88a8d18f102636a8a215e4a72ee0b0ec7a0a67dc74f3fd03",
+      "capabilities": [
+        "lifecycle"
+      ],
+      "id": "core",
+      "requires": [],
+      "version": "1.0.0"
+    },
+    {
+      "artifact": "greeter-1.0.0.thirsty",
+      "artifact_sha256": "9fcd2b3804a443287991048178ba3763edc3168e92110a735f65c613ed2ea44d",
+      "capabilities": [
+        "invoke",
+        "lifecycle"
+      ],
+      "id": "greeter",
+      "requires": [
+        "core@1.0.0"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "artifact": "greeter-1.1.0.thirsty",
+      "artifact_sha256": "334e75a682384953fbb2c39f25c1df8b837c64c5a80274dbda369471fc50de6f",
+      "capabilities": [
+        "invoke",
+        "lifecycle"
+      ],
+      "id": "greeter",
+      "requires": [
+        "core@1.0.0"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "artifact": "greeter-2.0.0.thirsty",
+      "artifact_sha256": "463f35161d12d252633af343f583dcd2f3dd7d780693062778cef62171d57a6b",
+      "capabilities": [
+        "invoke",
+        "lifecycle"
+      ],
+      "id": "greeter",
+      "requires": [
+        "core@1.0.0"
+      ],
+      "version": "2.0.0"
+    }
+  ],
+  "runtime": "0.9.25",
+  "schema": "TL-PLUGIN-CATALOG-1"
+}

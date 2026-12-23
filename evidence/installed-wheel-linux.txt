@@ -1,0 +1,44 @@
+Run profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16 / SQLite 3.55.0
+Reference wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+Candidate wheel SHA-256: 0123406b0d6275129058c25b62f1f7aa6110f525c7d2401617ba9a34f65e1ef4
+Installed CLI --help, dependency check, and HAP-1 registration schema: PASS
+Selected C1 cases below are from its independent reference-wheel replay.
+
+Candidate outcomes:
+PASS PROD.PLUGIN.ATOMIC-RELOAD-AND-HOOK-ORDER
+PASS PROD.PLUGIN.CATALOG-AND-CONTRACT
+PASS PROD.PLUGIN.DEPENDENCY-CYCLE-REFUSED-DURING-DISCOVERY
+PASS PROD.PLUGIN.DEPENDENCY-LOAD-AND-INVOKE
+PASS PROD.PLUGIN.EXPLICIT-APPROVAL-AND-DENIED-CAPABILITY
+PASS PROD.PLUGIN.FAILED-RELOAD-KEEPS-ACTIVE-VERSION
+PASS PROD.PLUGIN.IDEMPOTENCE-AND-RECEIPT-FAILURE
+PASS PROD.PLUGIN.TAMPER-CHECKS-ARE-REAL
+PASS PROD.PLUGIN.UNLOAD-RESPECTS-DEPENDENTS-AND-GRANTS
+PASS PROD.PLUGIN.UNREGISTERED-VERSION-AND-ACTIVE-PIN
+10/10 passed
+
+Selected frozen C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed file SHA-256:
+  34454a957cdbdd9dbf87b71c6e86a610fd67225a41ce5fbcc5fd31ba8e6fad44  pyproject.toml
+  7b763e045b7d04977968ba805f7078fd743a65c4eb12468a56e87c15b04a1230  src/tl_plugins/__init__.py
+  bc0612960ebf2d37e51eb20bbef2968f4955660817d8ce6f8357526ba8c9812d  src/tl_plugins/admit.thirsty
+  95643199b185bd0e88a8d18f102636a8a215e4a72ee0b0ec7a0a67dc74f3fd03  src/tl_plugins/artifacts/core-1.0.0.thirsty
+  9fcd2b3804a443287991048178ba3763edc3168e92110a735f65c613ed2ea44d  src/tl_plugins/artifacts/greeter-1.0.0.thirsty
+  334e75a682384953fbb2c39f25c1df8b837c64c5a80274dbda369471fc50de6f  src/tl_plugins/artifacts/greeter-1.1.0.thirsty
+  463f35161d12d252633af343f583dcd2f3dd7d780693062778cef62171d57a6b  src/tl_plugins/artifacts/greeter-2.0.0.thirsty
+  a492c136aedea14b7f710044b200784fe7c96d813ba8d34b2b95357d82ba3d98  src/tl_plugins/catalog.json
+  7dbfc846e2b4c34ac632aebe9db00228559c0d2efac964624b35bbb75e82a96c  src/tl_plugins/cli.py
+  443f0f828963d58eb96bf358193102020168961843985201e92ac2563037274c  src/tl_plugins/manager.py
+  3f240061fe49f88cf4929ea348621a54a91543e1873256c167fbc059377e9a23  src/tl_plugins/stdio.tarl
+  ac029e73978f7f1602f304d436f15ff23ed023a56dbd9d030fac0413099efff0  src/tl_plugins/trust-lock.json
+  0c5ab569a1bae536911c3d437ad2fc90ab50e6e57a91dc7ce15d43ca79120e2a  tests/verify.py
+Scope: Linux trusted bundled fixture programs; no OS isolation, untrusted code, remote service, or public marketplace is claimed.

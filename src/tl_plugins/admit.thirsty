@@ -1,0 +1,22 @@
+module plugin_admission: governed
+import "thirst::json" as json
+
+glass decide(req) {
+    thirsty (not req.pinned or not req.explicit) {
+        return {"ok":false,"reason":"approval_required"}
+    }
+    thirsty (not req.declared or not req.granted) {
+        return {"ok":false,"reason":"capability_required"}
+    }
+    thirsty (req.event == "invoke" and not req.active) {
+        return {"ok":false,"reason":"not_active"}
+    }
+    thirsty (req.event == "load" or req.event == "unload" or req.event == "invoke") {
+        return {"ok":true,"reason":"allowed"}
+    }
+    return {"ok":false,"reason":"invalid_event"}
+}
+
+drink mut line: String
+sip line
+pour json.stringify(decide(json.parse(line)))
